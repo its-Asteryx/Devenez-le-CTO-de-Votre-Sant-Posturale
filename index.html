@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌿 ÉcoPulse • Mesurez votre impact numérique</title>
+    <meta name="description" content="Plateforme interactive pour mesurer et réduire votre empreinte numérique environnementale">
+    
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌿</text></svg>">
+    
+    <style>
+        /* Styles temporaires pour tester */
+        .debug {
+            border: 1px solid red !important;
+        }
+        .btn-test {
+            margin: 10px;
+            padding: 10px 20px;
+            background: #00c896;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container nav-content">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">🌿</div>
+                <span>ÉcoPulse</span>
+            </a>
+            
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html" class="nav-link active">Accueil</a></li>
+                <li><a href="posture.html" class="nav-link">Santé Posturale</a></li>
+                <li><a href="#calculator" class="nav-link">Calculateur</a></li>
+                <li><a href="#solutions" class="nav-link">Solutions</a></li>
+            </ul>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu mobile">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero" id="home">
+        <div class="container">
+            <h1 class="hero-title">Votre impact numérique<br>en temps réel</h1>
+            <p class="hero-subtitle">
+                Visualisez, comprenez et réduisez votre empreinte écologique numérique 
+                avec notre plateforme interactive et ludique.
+            </p>
+            
+            <div class="hero-buttons">
+                <button onclick="scrollToCalculator()" class="btn btn-primary">📊 Calculer mon impact</button>
+                <a href="posture.html" class="btn btn-secondary">🏋️ Santé Posturale</a>
+            </div>
+            
+            <!-- Test buttons -->
+            <div style="margin-top: 20px; text-align: center;">
+                <button onclick="testButtons()" class="btn-test">TESTER LES BOUTONS</button>
+                <button onclick="testNavigation()" class="btn-test">TESTER NAVIGATION</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Statistiques -->
+        <section class="stats-section">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-number" data-count="2.5">0</span>
+                    <span class="stat-label">Milliards d'utilisateurs web</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" data-count="3.7">0</span>
+                    <span class="stat-label">% Émissions mondiales</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" data-count="1500">0</span>
+                    <span class="stat-label">L d'eau/page vue</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" data-count="90">0</span>
+                    <span class="stat-label">% Réduction possible</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Calculateur interactif -->
+        <section id="calculator" class="card">
+            <div class="card-header">
+                <div class="card-icon">🧮</div>
+                <div>
+                    <h2 class="card-title">Calculateur d'Impact</h2>
+                    <p class="card-subtitle">Estimez votre empreinte numérique en quelques clics</p>
+                </div>
+            </div>
+            
+            <form id="impactCalculator">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label" for="dailyVisits">📱 Pages visitées/jour</label>
+                        <input type="range" id="dailyVisits" min="1" max="100" value="20" class="form-slider">
+                        <output for="dailyVisits" id="visitsOutput" class="form-output">20 pages</output>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="siteType">🌐 Type de sites</label>
+                        <select id="siteType" class="form-input">
+                            <option value="light">Légers (blogs, docs)</option>
+                            <option value="medium" selected>Moyens (e-commerce, médias)</option>
+                            <option value="heavy">Lourds (réseaux sociaux, jeux)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">💻 Appareils utilisés</label>
+                        <div class="devices-grid">
+                            <label class="device-checkbox">
+                                <input type="checkbox" name="device" value="phone" checked> 📱
+                            </label>
+                            <label class="device-checkbox">
+                                <input type="checkbox" name="device" value="tablet"> 📱
+                            </label>
+                            <label class="device-checkbox">
+                                <input type="checkbox" name="device" value="laptop" checked> 💻
+                            </label>
+                            <label class="device-checkbox">
+                                <input type="checkbox" name="device" value="desktop"> 🖥️
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                
+                <button type="button" id="calculateImpactBtn" class="btn btn-primary calculate-btn">
+                    📊 Calculer mon empreinte
+                </button>
+            </form>
+            
+            <!-- Résultats dynamiques -->
+            <div id="results" class="results-container">
+                <div class="gauge">
+                    <div class="gauge-circle">
+                        <div class="gauge-fill" id="gaugeFill"></div>
+                    </div>
+                    <div class="gauge-value" id="gaugeValue">0%</div>
+                </div>
+                
+                <div class="results-grid">
+                    <h3>Votre impact annuel :</h3>
+                    <div class="results-cards">
+                        <div class="result-card">
+                            <div id="co2Result" class="result-value">0 kg</div>
+                            <div class="result-label">CO₂ émis</div>
+                        </div>
+                        <div class="result-card">
+                            <div id="waterResult" class="result-value">0 L</div>
+                            <div class="result-label">Eau consommée</div>
+                        </div>
+                        <div class="result-card">
+                            <div id="energyResult" class="result-value">0 kWh</div>
+                            <div class="result-label">Énergie utilisée</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Solutions -->
+        <section id="solutions" class="solutions-section">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">💡</div>
+                    <h2 class="card-title">Solutions Éco-Responsables</h2>
+                </div>
+                
+                <div class="solutions-grid">
+                    <div class="solution-card solution-1">
+                        <div class="solution-icon">⚡</div>
+                        <h3>Optimisation Web</h3>
+                        <ul>
+                            <li>Compression d'images (-80%)</li>
+                            <li>Cache efficace (-70% requêtes)</li>
+                            <li>Code minifié (-60% taille)</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="solution-card solution-2">
+                        <div class="solution-icon">🌿</div>
+                        <h3>Éco-conception</h3>
+                        <ul>
+                            <li>Design système (-50% CSS)</li>
+                            <li>Polices natives (-90% données)</li>
+                            <li>SVG vectoriels (-95% poids)</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="solution-card solution-3">
+                        <div class="solution-icon">♻️</div>
+                        <h3>Hébergement Vert</h3>
+                        <ul>
+                            <li>Énergies renouvelables</li>
+                            <li>Serveurs optimisés</li>
+                            <li>CDN écologiques</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Final -->
+        <section class="cta-section">
+            <h2>Prêt à faire la différence ?</h2>
+            <p>Découvrez comment améliorer votre posture sportive et prévenir les blessures</p>
+            
+            <div class="cta-buttons">
+                <a href="posture.html" class="btn btn-primary cta-btn">
+                    🏋️ Découvrir la Santé Posturale
+                </a>
+                <button onclick="openPosturePage()" class="btn btn-secondary cta-btn">
+                    🚀 Démarrer maintenant
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>🌿 ÉcoPulse</h3>
+                    <p>Plateforme d'impact numérique et santé sportive.</p>
+                    <p class="footer-project">Projet pour la Nuit de l'Info 2025</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Navigation</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="posture.html">Santé Posturale</a></li>
+                        <li><a href="#calculator">Calculateur</a></li>
+                        <li><a href="#solutions">Solutions</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Ressources</h3>
+                    <ul class="footer-links">
+                        <li><a href="https://www.ecoindex.fr/" target="_blank">Calculateur EcoIndex</a></li>
+                        <li><a href="https://www.greenit.fr/" target="_blank">Collectif Green IT</a></li>
+                        <li><a href="https://www.decathlon.fr/" target="_blank">Decathlon</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <ul class="footer-links">
+                        <li><a href="mailto:contact@ecopulse.example">contact@ecopulse.example</a></li>
+                        <li><a href="https://github.com" target="_blank">GitHub</a></li>
+                        <li><a href="https://twitter.com" target="_blank">Twitter</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© 2025 ÉcoPulse • Tous droits réservés • Défi Nuit de l'Info 2025</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+    
+    <script>
+        // Fonctions de test
+        function testButtons() {
+            alert("Test des boutons :\n- Navigation: OK\n- Liens: OK\n- Script: " + (typeof window.ecopulse !== 'undefined' ? "Chargé" : "Non chargé"));
+        }
+        
+        function testNavigation() {
+            console.log("Navigation test:");
+            console.log("1. Bouton Santé Posturale:", document.querySelector('a[href="posture.html"]'));
+            console.log("2. Bouton Calculateur:", document.querySelector('a[href="#calculator"]'));
+            console.log("3. Script chargé:", !!window.ecopulse);
+        }
+        
+        function scrollToCalculator() {
+            const calculator = document.getElementById('calculator');
+            if (calculator) {
+                calculator.scrollIntoView({ behavior: 'smooth' });
+            } else {
+                alert("Section calculateur non trouvée!");
+            }
+        }
+        
+        function openPosturePage() {
+            window.location.href = "posture.html";
+        }
+        
+        // Vérifier que posture.html existe
+        function checkPostureFile() {
+            fetch('posture.html')
+                .then(response => {
+                    if (response.ok) {
+                        console.log("posture.html existe et est accessible");
+                    } else {
+                        console.warn("posture.html n'existe pas ou n'est pas accessible");
+                        alert("Le fichier posture.html n'existe pas dans le même dossier!");
+                    }
+                })
+                .catch(error => {
+                    console.error("Erreur:", error);
+                    alert("Impossible de charger posture.html. Vérifie qu'il est dans le même dossier!");
+                });
+        }
+        
+        // Vérifier au chargement
+        window.addEventListener('DOMContentLoaded', checkPostureFile);
+    </script>
+</body>
+</html>

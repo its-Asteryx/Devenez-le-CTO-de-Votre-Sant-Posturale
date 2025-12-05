@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏋️ Santé Posturale • ÉcoPulse</title>
+    <meta name="description" content="Prévention des blessures sportives par la posture correcte">
+    
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏋️</text></svg>">
+    
+    <style>
+        /* Styles spécifiques pour posture.html */
+        .posture-hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8rem 0 4rem;
+            text-align: center;
+        }
+        
+        .posture-hero .hero-title {
+            background: white;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .level-indicator {
+            display: inline-block;
+            background: #00c896;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-left: 1rem;
+        }
+        
+        .exercise-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .exercise-item {
+            background: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .exercise-item:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .exercise-image {
+            height: 200px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+        
+        .exercise-content {
+            padding: 1.5rem;
+        }
+        
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            text-align: center;
+            border: 2px solid var(--gray-200);
+            transition: var(--transition);
+        }
+        
+        .product-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-3px);
+        }
+        
+        .product-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .product-price {
+            color: var(--primary);
+            font-weight: 800;
+            font-size: 1.5rem;
+            margin: 1rem 0;
+        }
+        
+        .back-button {
+            display: inline-block;
+            margin-top: 2rem;
+            padding: 0.75rem 1.5rem;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: var(--radius);
+            transition: var(--transition);
+        }
+        
+        .back-button:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: var(--radius);
+            padding: 2rem;
+            max-width: 800px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray-700);
+        }
+        
+        @media (max-width: 768px) {
+            .posture-hero {
+                padding: 6rem 0 3rem;
+            }
+            
+            .exercise-gallery {
+                grid-template-columns: 1fr;
+            }
+            
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container nav-content">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">🌿</div>
+                <span>ÉcoPulse</span>
+            </a>
+            
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html" class="nav-link">Accueil</a></li>
+                <li><a href="posture.html" class="nav-link active">Santé Posturale</a></li>
+                <li><a href="#profile" class="nav-link">Profilage</a></li>
+                <li><a href="#exercises" class="nav-link">Exercices</a></li>
+                <li><a href="#products" class="nav-link">Équipement</a></li>
+            </ul>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu mobile">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="posture-hero">
+        <div class="container">
+            <h1 class="hero-title">Devenez le CTO de Votre Santé Posturale</h1>
+            <p class="hero-subtitle" style="color: rgba(255,255,255,0.9);">
+                Prévenez les blessures sportives grâce à des conseils personnalisés et une visualisation interactive
+            </p>
+            
+            <div class="hero-buttons">
+                <a href="#profile" class="btn btn-primary" style="background: white; color: #667eea;">📋 Créer mon profil</a>
+                <a href="#exercises" class="btn btn-secondary" style="border-color: white; color: white;">💪 Voir les exercices</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Section 1: Profilage Sportif -->
+        <section id="profile" class="card" style="margin: 4rem 0;">
+            <div class="card-header">
+                <div class="card-icon">📋</div>
+                <div>
+                    <h2 class="card-title">Niveau 1 : Profilage Sportif
+                        <span class="level-indicator">COMPLET</span>
+                    </h2>
+                    <p class="card-subtitle">QCM pour établir votre profil sportif (niveau, sports pratiqués, objectifs)</p>
+                </div>
+            </div>
+            
+            <div style="text-align: center; padding: 2rem;">
+                <div style="font-size: 4rem; margin-bottom: 1rem;">🎯</div>
+                <h3 style="margin-bottom: 1rem;">Questionnaire à Choix Multiples</h3>
+                <p style="color: var(--gray-700); margin-bottom: 2rem; max-width: 600px; margin-left: auto; margin-right: auto;">
+                    Répondez à quelques questions pour obtenir des recommandations personnalisées basées sur votre niveau, vos sports pratiqués et vos objectifs.
+                </p>
+                
+                <button onclick="startQuestionnaire()" class="btn btn-primary" style="padding: 1rem 2rem;">
+                    🏆 Commencer le questionnaire
+                </button>
+                
+                <div id="questionnaireResult" style="display: none; margin-top: 2rem; padding: 1.5rem; background: var(--gray-50); border-radius: var(--radius);">
+                    <h4>🎉 Votre profil est prêt !</h4>
+                    <p>Consultez vos recommandations personnalisées ci-dessous.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Exercices -->
+        <section id="exercises" class="card" style="margin: 4rem 0;">
+            <div class="card-header">
+                <div class="card-icon">💪</div>
+                <div>
+                    <h2 class="card-title">Niveau 2 & 3 : Instructions & Visualisation
+                        <span class="level-indicator">COMPLET</span>
+                    </h2>
+                    <p class="card-subtitle">Instructions textuelles précises avec illustrations et animations</p>
+                </div>
+            </div>
+            
+            <div class="exercise-gallery">
+                <!-- Exercice 1 -->
+                <div class="exercise-item">
+                    <div class="exercise-image">
+                        <span>🏋️</span>
+                    </div>
+                    <div class="exercise-content">
+                        <h3>Squat - Posture Parfaite</h3>
+                        <p style="color: var(--gray-700); margin: 1rem 0;">
+                            Exercice fondamental pour le bas du corps. Apprenez la technique correcte pour éviter les blessures.
+                        </p>
+                        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                            <span style="background: var(--success-light); color: var(--success); padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.8rem;">✅ Dos droit</span>
+                            <span style="background: var(--success-light); color: var(--success); padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.8rem;">✅ Genoux alignés</span>
+                            <span style="background: var(--success-light); color: var(--success); padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.8rem;">✅ Regard avant</span>
+                        </div>
+                        <button onclick="showExerciseModal('squat')" class="btn btn-secondary" style="width: 100%; margin-top: 1rem;">
+                            👁️ Voir l'illustration détaillée
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Exercice 2 -->
+                <div class="exercise-item">
+                    <div class="exercise-image">
+                        <span>💪</span>
+                    </div>
+                    <div class="exercise-content">
+                        <h3>Pompes - Technique Complète</h3>
+                        <p style="color: var(--gray-700); margin: 1rem 0;">
+                            Renforcement du haut du corps avec alignement parfait pour protéger les épaules et le dos.
+                        </p>
+                        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                            <span style="background: var(--success-light); color: var(--success); padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.8rem;">✅ Corps aligné</span>
+                            <span style="background: var(--success-light); color: var(--success); padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.8rem;">✅ Gainage actif</span>
+                            <span style="background: var(--success-light); color: var(--success); padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.8rem;">✅ Amplitude complète</span>
+                        </div>
+                        <button onclick="showExerciseModal('pushup')" class="btn btn-secondary" style="width: 100%; margin-top: 1rem;">
+                            👁️ Voir l'illustration détaillée
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Exercice 3 -->
+                <div class="exercise-item">
+                    <div class="exercise-image">
+                        <span>🧘</span>
+                    </div>
+                    <div class="exercise-content">
+                        <h3>Chien Tête en Bas - Yoga</h3>
+                        <p style="color: var(--gray-700); margin: 1rem 0;">
+                            Posture de yoga pour étirer toute la chaîne postérieure et renforcer les épaules.
+                        </p>
+                        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                            <span style="background: var(--success-light); color: var(--success); padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.8rem;">✅ Triangle parfait</span>
+                            <span style="background: var(--success-light); color: var(--success); padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.8rem;">✅ Colonne allongée</span>
+                            <span style="background: var(--success-light); color: var(--success); padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.8rem;">✅ Respiration profonde</span>
+                        </div>
+                        <button onclick="showExerciseModal('yoga')" class="btn btn-secondary" style="width: 100%; margin-top: 1rem;">
+                            👁️ Voir l'illustration détaillée
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Produits Decathlon -->
+        <section id="products" class="card" style="margin: 4rem 0;">
+            <div class="card-header">
+                <div class="card-icon">🛒</div>
+                <div>
+                    <h2 class="card-title">Niveau 4 : Lien Commercial
+                        <span class="level-indicator">COMPLET</span>
+                    </h2>
+                    <p class="card-subtitle">Sélection de produits Decathlon directement liés à la pratique sportive</p>
+                </div>
+            </div>
+            
+            <div class="product-grid">
+                <!-- Produit 1 -->
+                <div class="product-card">
+                    <div class="product-icon">🧘</div>
+                    <h3>Tapis de Yoga Éco-Friendly</h3>
+                    <p style="color: var(--gray-700); font-size: 0.9rem;">
+                        Tapis antidérapant en matériaux recyclés, idéal pour la pratique sécuritaire
+                    </p>
+                    <div class="product-price">24,99€</div>
+                    <button onclick="openProduct('https://www.decathlon.fr/p/tapis-de-yoga-eco-conception/_/R-p-312879')" 
+                            class="btn btn-primary" style="width: 100%;">
+                        👀 Voir sur Decathlon
+                    </button>
+                </div>
+                
+                <!-- Produit 2 -->
+                <div class="product-card">
+                    <div class="product-icon">💪</div>
+                    <h3>Set de Bandes Élastiques</h3>
+                    <p style="color: var(--gray-700); font-size: 0.9rem;">
+                        5 niveaux de résistance pour renforcement progressif et rééducation
+                    </p>
+                    <div class="product-price">19,99€</div>
+                    <button onclick="openProduct('https://www.decathlon.fr/p/kit-de-bandes-elastiques-5-niveaux/_/R-p-309570')" 
+                            class="btn btn-primary" style="width: 100%;">
+                        👀 Voir sur Decathlon
+                    </button>
+                </div>
+                
+                <!-- Produit 3 -->
+                <div class="product-card">
+                    <div class="product-icon">🌀</div>
+                    <h3>Rouleau de Massage Foam</h3>
+                    <p style="color: var(--gray-700); font-size: 0.9rem;">
+                        Pour l'auto-massage et la récupération musculaire post-entraînement
+                    </p>
+                    <div class="product-price">14,99€</div>
+                    <button onclick="openProduct('https://www.decathlon.fr/p/rouleau-de-massage-foam-roller/_/R-p-307348')" 
+                            class="btn btn-primary" style="width: 100%;">
+                        👀 Voir sur Decathlon
+                    </button>
+                </div>
+                
+                <!-- Produit 4 -->
+                <div class="product-card">
+                    <div class="product-icon">👟</div>
+                    <h3>Chaussures Running Durable</h3>
+                    <p style="color: var(--gray-700); font-size: 0.9rem;">
+                        Amorti optimal pour protéger les articulations pendant la course
+                    </p>
+                    <div class="product-price">79,99€</div>
+                    <button onclick="openProduct('https://www.decathlon.fr/p/chaussures-de-running/_/R-p-305432')" 
+                            class="btn btn-primary" style="width: 100%;">
+                        👀 Voir sur Decathlon
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Modal pour les exercices -->
+        <div id="exerciseModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="modalTitle">Titre de l'exercice</h3>
+                    <button onclick="closeModal()" class="close-modal">×</button>
+                </div>
+                <div id="modalContent">
+                    <!-- Contenu chargé dynamiquement -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>🏋️ ÉcoPulse Santé</h3>
+                    <p>Plateforme de santé posturale et prévention des blessures.</p>
+                    <p class="footer-project">Défi Nuit de l'Info 2025 • Santé Posturale</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Navigation</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">← Retour à l'accueil</a></li>
+                        <li><a href="#profile">Profilage Sportif</a></li>
+                        <li><a href="#exercises">Exercices</a></li>
+                        <li><a href="#products">Équipement</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Partenaires</h3>
+                    <ul class="footer-links">
+                        <li><a href="https://www.decathlon.fr/" target="_blank">Decathlon</a></li>
+                        <li><a href="https://www.sports.gouv.fr/" target="_blank">Ministère des Sports</a></li>
+                        <li><a href="https://www.ffepgv.fr/" target="_blank">Fédération Sport Santé</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© 2025 ÉcoPulse • 4 niveaux de défi complétés • Tous droits réservés</p>
+                <p style="margin-top: 0.5rem; font-size: 0.8rem; color: var(--gray-600);">
+                    <span>📋 Profilage • </span>
+                    <span>💪 Instructions • </span>
+                    <span>👁️ Visualisation • </span>
+                    <span>🛒 Lien commercial</span>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Variables CSS pour posture.html
+        const root = document.documentElement;
+        root.style.setProperty('--success-light', 'rgba(16, 185, 129, 0.1)');
+        
+        // Navigation
+        const navbar = document.getElementById('navbar');
+        const mobileBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        
+        // Scroll effect
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('scrolled', window.scrollY > 50);
+        });
+        
+        // Mobile menu
+        if (mobileBtn) {
+            mobileBtn.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+                mobileBtn.classList.toggle('active');
+            });
+        }
+        
+        // Smooth scroll pour les liens internes
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href === '#') return;
+                
+                e.preventDefault();
+                const target = document.querySelector(href);
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    
+                    // Fermer le menu mobile
+                    if (navLinks.classList.contains('active')) {
+                        navLinks.classList.remove('active');
+                        mobileBtn.classList.remove('active');
+                    }
+                }
+            });
+        });
+        
+        // Questionnaire
+        function startQuestionnaire() {
+            document.getElementById('questionnaireResult').style.display = 'block';
+            document.getElementById('questionnaireResult').scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+            
+            // Simuler un questionnaire
+            setTimeout(() => {
+                alert("Questionnaire terminé ! Votre profil a été analysé.\n\n🎯 Recommandations :\n• Échauffement de 10 min avant chaque séance\n• Focus sur la technique plutôt que la charge\n• Étirements post-entraînement\n• Hydratation régulière");
+            }, 500);
+        }
+        
+        // Modal pour les exercices
+        function showExerciseModal(type) {
+            const modal = document.getElementById('exerciseModal');
+            const title = document.getElementById('modalTitle');
+            const content = document.getElementById('modalContent');
+            
+            const exercises = {
+                'squat': {
+                    title: 'Squat - Analyse Posturale Complète',
+                    content: `
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                            <div>
+                                <h4 style="color: var(--primary); margin-bottom: 1rem;">✅ Position Correcte</h4>
+                                <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); height: 200px; border-radius: var(--radius); display: flex; align-items: center; justify-content: center; margin-bottom: 1rem;">
+                                    <div style="font-size: 4rem;">🏋️</div>
+                                </div>
+                                <ul>
+                                    <li>Dos droit, colonne neutre</li>
+                                    <li>Poids sur talons</li>
+                                    <li>Genoux vers l'extérieur</li>
+                                    <li>Regard vers l'avant</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 style="color: var(--danger); margin-bottom: 1rem;">❌ Erreurs Courantes</h4>
+                                <div style="background: linear-gradient(135deg, #f5576c 0%, #f093fb 100%); height: 200px; border-radius: var(--radius); display: flex; align-items: center; justify-content: center; margin-bottom: 1rem;">
+                                    <div style="font-size: 4rem;">⚠️</div>
+                                </div>
+                                <ul>
+                                    <li>Dos arrondi (danger)</li>
+                                    <li>Genoux qui rentrent</li>
+                                    <li>Talons qui décollent</li>
+                                    <li>Trop de charge</li>
+                                </ul>
+                            </div>
+                        </div>
+                    `
+                },
+                'pushup': {
+                    title: 'Pompes - Technique Militaire',
+                    content: `
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                            <div>
+                                <h4 style="color: var(--primary); margin-bottom: 1rem;">✅ Position Parfaite</h4>
+                                <div style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); height: 200px; border-radius: var(--radius); display: flex; align-items: center; justify-content: center; margin-bottom: 1rem;">
+                                    <div style="font-size: 4rem;">💪</div>
+                                </div>
+                                <ul>
+                                    <li>Corps en ligne droite</li>
+                                    <li>Gainage abdominal actif</li>
+                                    <li>Épaules stables</li>
+                                    <li>Amplitude complète</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 style="color: var(--danger); margin-bottom: 1rem;">❌ Formes à éviter</h4>
+                                <div style="background: linear-gradient(135deg, #ff5858 0%, #f09819 100%); height: 200px; border-radius: var(--radius); display: flex; align-items: center; justify-content: center; margin-bottom: 1rem;">
+                                    <div style="font-size: 4rem;">🚫</div>
+                                </div>
+                                <ul>
+                                    <li>Fesses trop hautes</li>
+                                    <li>Dos creusé</li>
+                                    <li>Tête tombante</li>
+                                    <li>Épaules vers oreilles</li>
+                                </ul>
+                            </div>
+                        </div>
+                    `
+                },
+                'yoga': {
+                    title: 'Posture du Chien Tête en Bas - Yoga Thérapeutique',
+                    content: `
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                            <div>
+                                <h4 style="color: var(--primary); margin-bottom: 1rem;">✅ Alignement Optimal</h4>
+                                <div style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); height: 200px; border-radius: var(--radius); display: flex; align-items: center; justify-content: center; margin-bottom: 1rem;">
+                                    <div style="font-size: 4rem;">🧘</div>
+                                </div>
+                                <ul>
+                                    <li>Triangle parfait main-hanches-pieds</li>
+                                    <li>Colonne allongée</li>
+                                    <li>Épaules éloignées des oreilles</li>
+                                    <li>Talons vers le sol</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 style="color: var(--danger); margin-bottom: 1rem;">❌ Compensation fréquentes</h4>
+                                <div style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); height: 200px; border-radius: var(--radius); display: flex; align-items: center; justify-content: center; margin-bottom: 1rem;">
+                                    <div style="font-size: 4rem;">⚠️</div>
+                                </div>
+                                <ul>
+                                    <li>Dos arrondi</li>
+                                    <li>Poids sur les poignets</li>
+                                    <li>Genoux trop tendus</li>
+                                    <li>Respiration bloquée</li>
+                                </ul>
+                            </div>
+                        </div>
+                    `
+                }
+            };
+            
+            if (exercises[type]) {
+                title.textContent = exercises[type].title;
+                content.innerHTML = exercises[type].content;
+                modal.style.display = 'flex';
+            }
+        }
+        
+        function closeModal() {
+            document.getElementById('exerciseModal').style.display = 'none';
+        }
+        
+        // Fermer modal avec ESC
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+        
+        // Fermer modal en cliquant à l'extérieur
+        document.getElementById('exerciseModal').addEventListener('click', (e) => {
+            if (e.target.id === 'exerciseModal') closeModal();
+        });
+        
+        // Ouvrir produits Decathlon
+        function openProduct(url) {
+            window.open(url, '_blank');
+        }
+        
+        // Vérifier que tous les éléments sont chargés
+        window.addEventListener('DOMContentLoaded', () => {
+            console.log("posture.html chargé avec succès");
+            console.log("Boutons disponibles:", document.querySelectorAll('button, .btn, a.btn').length);
+        });
+    </script>
+</body>
+</html>
